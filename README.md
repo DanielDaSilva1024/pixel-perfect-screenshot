@@ -1,29 +1,17 @@
-# Welcome to your Lovable project
+# Game Time Manager
 
-This project was built with [Lovable](https://lovable.dev).
+Interface web local para gerir sessões, tempo e pagamentos numa casa de jogos.
+Funciona sem internet, servida pelo backend local (Python + FastAPI + SQLite) no próprio computador.
 
-## Build with Lovable
+- `docs/API.md` — contrato da API que o backend local tem de implementar.
+- `docs/INSTALACAO-OFFLINE.md` — como compilar e servir a interface sem internet.
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```bash
+bun install
+bun run dev            # desenvolvimento com API simulada
+bun run test           # testes
+bun run build:offline  # ficheiros estáticos em dist/offline
 ```
 
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+Organização: `src/routes` (páginas), `src/layouts`, `src/components/gtm`, `src/hooks`,
+`src/api` (ligação ao backend e API simulada), `src/types`, `src/utils`.

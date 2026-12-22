@@ -9,8 +9,13 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// GTM_STATIC=1 (bun run build:offline) gera também uma versão estática da interface,
+// para ser servida pelo backend local (FastAPI) sem internet. Ver docs/INSTALACAO-OFFLINE.md.
+const offlineBuild = process.env["GTM_STATIC"] === "1";
+
 export default defineConfig({
   tanstackStart: {
+    ...(offlineBuild ? { spa: { enabled: true, prerender: { outputPath: "/index.html" } } } : {}),
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },

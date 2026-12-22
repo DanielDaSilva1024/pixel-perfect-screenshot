@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Game Time Manager
+
+- Local-first: the UI talks only to the local FastAPI backend through `src/api` (`GtmApi` in `contract.ts`). No Lovable Cloud, server functions or external APIs — the product must run offline on one PC.
+- Data is fetched in the browser with React Query hooks (`src/hooks/queries.ts`), never in route loaders: the backend is on the user's 127.0.0.1 and is unreachable from SSR.
+- The mock API (`src/api/mock.ts`) is dev-only and loaded by dynamic import; never fall back to it or fake success when the real backend fails.
+- No remote assets (fonts, CDNs, analytics): fonts live in `public/fonts`. `bun run build:offline` must keep producing a self-contained `dist/offline`.
+- The backend is authoritative for time, prices and PIN checks; the UI only previews. Update `docs/API.md` whenever the contract changes.
